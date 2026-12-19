@@ -1,6 +1,6 @@
 # LeanSearchClient
 
-LeanSearchClient provides syntax for search using the [leansearch API](https://leansearch.net/) and the [LeanStateSearch](https://premise-search.com) API from within Lean. It allows you to search for Lean tactics and theorems using natural language. It also allows searches on [Loogle](https://loogle.lean-lang.org/json) from within Lean.
+LeanSearchClient provides syntax for search using the [leansearch API](https://leansearch.net/) and the [LeanStateSearch](https://premise-search.com) API from within Lean. It allows you to search for Lean tactics and theorems using natural language. It also supports [Loogle](https://loogle.lean-lang.org/json) and [GigaLean](#gigalean) searches from within Lean.
 
 We provide syntax to make a query and generate `TryThis` options to click or use a code action to use the results. The queries are of four forms:
 
@@ -98,3 +98,32 @@ example : 3 ≤ 5 := by
   #loogle Nat.succ_le_succ
   sorry
 ```
+
+## GigaLean
+
+Use [GigaLean](https://gigalean.org) to find declarations across public Lean
+repositories or look up formalizations of a paper. For example:
+
+```lean
+import LeanSearchClient
+
+set_option gigalean.queries 3
+set_option gigalean.repo "teorth/analysis" in
+#gigalean "Nat.add_comm"
+
+#gigalean "|- _ + _ = _ + _"
+#gigalean_paper "2501.03234"
+```
+
+`#gigalean` accepts names, type patterns and conclusions. `#gigalean_paper`
+accepts an arXiv ID, slug or topic. Both commands display the repository and
+source URL in the Infoview. They show results from other projects without
+inserting code or changing imports. Check any candidate against your local
+environment and assumptions before reuse.
+
+Only use public queries. A complete quoted string triggers a request to
+`https://api.gigalean.org` with the query and filters. Type search disables
+forwarding to upstream services. Set `LEANSEARCHCLIENT_GIGALEAN_API_URL`
+to use a self-hosted server. The default result limit is 6 (range 1–100).
+Requests time out after 30 seconds. Successful queries are cached in memory.
+These commands leave the default `#search` backend unchanged.

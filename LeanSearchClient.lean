@@ -5,3 +5,4 @@ module
 public meta import LeanSearchClient.Basic
 public meta import LeanSearchClient.Syntax
 public meta import LeanSearchClient.LoogleSyntax
+public meta import LeanSearchClient.GigaLean
